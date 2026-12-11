@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-gb-magenta: #D83292;
+  --color-gb-wine: #981B32;
+  --color-gb-purple: #59354E;
+  --color-gb-emerald: #00A878;
+  --color-gb-petrol: #006B63;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #211022;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: #211022;
+  }
+}
+
+/* Slow, silky ambient gradient drift using compositor transforms */
+@keyframes ambient-drift-a {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.08);
+  }
+}
+
+/* Extremely discreet luminous sweep for the primary CTA */
+@keyframes cta-shimmer {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.45;
+  }
+  92% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Subtle avatar halo rotation */
+@keyframes halo-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+}
+
+.animate-ambient-a {
+  animation: ambient-drift-a 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-b {
+  animation: ambient-drift-b 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cta-shimmer {
+  animation: cta-shimmer 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-halo-breathe {
+  animation: halo-breathe 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-a,
+  .animate-ambient-b,
+  .animate-cta-shimmer,
+  .animate-halo-breathe {
+    animation: none !important;
+  }
+}
